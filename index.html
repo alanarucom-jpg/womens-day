@@ -1,0 +1,127 @@
+               <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Women's Day Celebration</title>
+<style>
+
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff9ecf,#ff6fae);
+    font-family:Arial, Helvetica, sans-serif;
+    overflow:hidden;
+    text-align:center;
+    color:white;
+}
+
+#countdown{
+    font-size:120px;
+    font-weight:bold;
+}
+
+#message{
+    font-size:40px;
+    display:none;
+}
+
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    pointer-events:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="countdown">3</div>
+
+<div id="message">
+    <h1>🎉 Congratulations: You are in group 1 🎉</h1>
+    <h2>💗 Happy Women's Day 💗</h2>
+</div>
+
+<canvas id="confetti"></canvas>
+
+<script>
+
+let count = 3;
+const countdownEl = document.getElementById("countdown");
+const messageEl = document.getElementById("message");
+
+const timer = setInterval(()=>{
+
+    count--;
+
+    if(count > 0){
+        countdownEl.textContent = count;
+    } 
+    else if(count === 0){
+        countdownEl.textContent = "1";
+    } 
+    else{
+        clearInterval(timer);
+        countdownEl.style.display="none";
+        messageEl.style.display="block";
+        startConfetti();
+    }
+
+},1000);
+
+
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const pieces = [];
+
+for(let i=0;i<150;i++){
+    pieces.push({
+        x:Math.random()*canvas.width,
+        y:Math.random()*canvas.height,
+        r:Math.random()*6+4,
+        d:Math.random()*50,
+        color:`hsl(${Math.random()*360},70%,60%)`,
+        tilt:Math.random()*10-10
+    });
+}
+
+function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    pieces.forEach(p=>{
+        ctx.beginPath();
+        ctx.fillStyle=p.color;
+        ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+        ctx.fill();
+    });
+
+    update();
+}
+
+function update(){
+    pieces.forEach(p=>{
+        p.y+=2;
+        if(p.y>canvas.height){
+            p.y=0;
+            p.x=Math.random()*canvas.width;
+        }
+    });
+}
+
+function startConfetti(){
+    setInterval(draw,20);
+}
+
+</script>
+
+</body>
+</html>
